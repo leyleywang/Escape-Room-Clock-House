@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密室逃脱：钟表之家</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="start-screen" class="screen">
+            <div class="screen-content">
+                <h1 class="game-title">钟表之家</h1>
+                <p class="subtitle">密室逃脱</p>
+                <p class="description">
+                    你醒来发现自己身处一间布满古老钟表的密室。<br>
+                    滴答...滴答...每一个钟表都在倒计时。<br>
+                    探索这个房间，收集线索，破解谜题，<br>
+                    在时间耗尽之前找到出路！
+                </p>
+                <button id="start-btn" class="game-btn">开始游戏</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            <div id="top-bar">
+                <div id="timer-display">00:00:00</div>
+                <div id="scene-name">钟表密室</div>
+                <button id="hint-btn" class="small-btn">💡 提示</button>
+                <button id="menu-btn" class="small-btn">☰ 菜单</button>
+            </div>
+
+            <canvas id="game-canvas"></canvas>
+
+            <div id="inventory">
+                <div class="inventory-title">物品栏</div>
+                <div id="inventory-slots"></div>
+            </div>
+
+            <div id="message-box" class="hidden"></div>
+        </div>
+
+        <div id="puzzle-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <div id="puzzle-container"></div>
+                <button id="close-puzzle-btn" class="close-btn">✕</button>
+            </div>
+        </div>
+
+        <div id="hint-overlay" class="overlay hidden">
+            <div class="overlay-content hint-content">
+                <h2>💡 提示</h2>
+                <p id="hint-text"></p>
+                <p id="hint-count">剩余提示次数: <span id="remaining-hints">3</span>/3</p>
+                <button id="close-hint-btn" class="game-btn">我知道了</button>
+            </div>
+        </div>
+
+        <div id="menu-overlay" class="overlay hidden">
+            <div class="overlay-content menu-content">
+                <h2>游戏菜单</h2>
+                <button id="resume-btn" class="game-btn">继续游戏</button>
+                <button id="restart-btn" class="game-btn warning-btn">重新开始</button>
+                <button id="quit-btn" class="game-btn danger-btn">返回主菜单</button>
+            </div>
+        </div>
+
+        <div id="victory-screen" class="screen hidden">
+            <div class="screen-content">
+                <h1 class="game-title">逃脱成功！</h1>
+                <div id="victory-details">
+                    <p id="victory-time">用时: 00:00:00</p>
+                    <p id="victory-rating">评分: 优秀</p>
+                    <p id="victory-scene">完成场景: 钟表密室</p>
+                </div>
+                <div id="rating-stars"></div>
+                <div id="victory-buttons">
+                    <button id="next-scene-btn" class="game-btn hidden">下一关</button>
+                    <button id="play-again-btn" class="game-btn">再玩一次</button>
+                    <button id="back-to-menu-btn" class="game-btn">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="no-hints-overlay" class="overlay hidden">
+            <div class="overlay-content hint-content">
+                <h2>⚠️ 提示次数用尽</h2>
+                <p>今日的免费提示次数已用完。</p>
+                <p>请仔细观察场景中的线索，或明天再来尝试。</p>
+                <button id="close-no-hints-btn" class="game-btn">继续探索</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
