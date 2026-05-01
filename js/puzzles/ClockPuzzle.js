@@ -40,6 +40,8 @@ export class ClockPuzzle extends Puzzle {
         clockDisplay.className = 'clock-display';
         clockDisplay.id = 'puzzle-clock-display';
         
+        this.renderClockFace(clockDisplay);
+        
         const clockCenter = document.createElement('div');
         clockCenter.className = 'clock-center';
         
@@ -50,8 +52,6 @@ export class ClockPuzzle extends Puzzle {
         const minuteHand = document.createElement('div');
         minuteHand.className = 'clock-hand minute-hand';
         minuteHand.id = 'puzzle-minute-hand';
-        
-        this.renderClockNumbers(clockDisplay);
         
         clockDisplay.appendChild(clockCenter);
         clockDisplay.appendChild(hourHand);
@@ -123,24 +123,88 @@ export class ClockPuzzle extends Puzzle {
         this.updateClockHands(container);
     }
 
-    renderClockNumbers(clockDisplay) {
-        for (let i = 1; i <= 12; i++) {
-            const angle = (i * 30 - 90) * Math.PI / 180;
-            const radius = 65;
+    renderClockFace(clockDisplay) {
+        const clockSize = 200;
+        const centerX = clockSize / 2;
+        const centerY = clockSize / 2;
+        
+        const innerCircle = document.createElement('div');
+        innerCircle.style.position = 'absolute';
+        innerCircle.style.width = '184px';
+        innerCircle.style.height = '184px';
+        innerCircle.style.borderRadius = '50%';
+        innerCircle.style.border = '2px solid #4a4a4a';
+        innerCircle.style.top = '8px';
+        innerCircle.style.left = '8px';
+        clockDisplay.appendChild(innerCircle);
+        
+        const tickMarks = document.createElement('div');
+        tickMarks.style.position = 'absolute';
+        tickMarks.style.width = '100%';
+        tickMarks.style.height = '100%';
+        
+        for (let i = 0; i < 60; i++) {
+            const isHourMark = i % 5 === 0;
+            const tick = document.createElement('div');
+            tick.style.position = 'absolute';
+            tick.style.left = '50%';
+            tick.style.top = '0';
+            tick.style.transformOrigin = '50% 100px';
+            tick.style.transform = `translateX(-50%) rotate(${i * 6}deg)`;
+            
+            if (isHourMark) {
+                tick.style.width = '3px';
+                tick.style.height = '12px';
+                tick.style.backgroundColor = '#e0e0e0';
+                tick.style.top = '8px';
+            } else {
+                tick.style.width = '1px';
+                tick.style.height = '8px';
+                tick.style.backgroundColor = '#4a4a4a';
+                tick.style.top = '12px';
+            }
+            
+            tickMarks.appendChild(tick);
+        }
+        clockDisplay.appendChild(tickMarks);
+        
+        const numberPositions = [
+            { num: 12, angle: -90 },
+            { num: 1, angle: -60 },
+            { num: 2, angle: -30 },
+            { num: 3, angle: 0 },
+            { num: 4, angle: 30 },
+            { num: 5, angle: 60 },
+            { num: 6, angle: 90 },
+            { num: 7, angle: 120 },
+            { num: 8, angle: 150 },
+            { num: 9, angle: 180 },
+            { num: 10, angle: 210 },
+            { num: 11, angle: 240 }
+        ];
+        
+        const numberRadius = 70;
+        
+        numberPositions.forEach(pos => {
+            const angleRad = pos.angle * Math.PI / 180;
+            const numX = centerX + Math.cos(angleRad) * numberRadius;
+            const numY = centerY + Math.sin(angleRad) * numberRadius;
+            
             const num = document.createElement('div');
+            num.className = 'clock-number';
             num.style.position = 'absolute';
-            const centerX = 100;
-            const centerY = 100;
-            num.style.left = `${centerX + Math.cos(angle) * radius}px`;
-            num.style.top = `${centerY + Math.sin(angle) * radius}px`;
+            num.style.left = `${numX}px`;
+            num.style.top = `${numY}px`;
             num.style.transform = 'translate(-50%, -50%)';
             num.style.color = '#e0e0e0';
             num.style.fontSize = '18px';
             num.style.fontWeight = 'bold';
             num.style.textAlign = 'center';
-            num.textContent = i.toString();
+            num.style.fontFamily = 'Arial, sans-serif';
+            num.style.zIndex = '1';
+            num.textContent = pos.num.toString();
             clockDisplay.appendChild(num);
-        }
+        });
     }
 
     adjustHour(delta, container) {
@@ -163,12 +227,12 @@ export class ClockPuzzle extends Puzzle {
         
         if (hourHand) {
             const hourAngle = ((this.currentHour % 12) + this.currentMinute / 60) * 30;
-            hourHand.style.transform = `translateX(-50%) rotate(${hourAngle}deg)`;
+            hourHand.style.transform = `rotate(${hourAngle}deg)`;
         }
         
         if (minuteHand) {
             const minuteAngle = this.currentMinute * 6;
-            minuteHand.style.transform = `translateX(-50%) rotate(${minuteAngle}deg)`;
+            minuteHand.style.transform = `rotate(${minuteAngle}deg)`;
         }
     }
 
