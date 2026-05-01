@@ -10,7 +10,7 @@ export class ClockRoomScene extends Scene {
             id: 'clock_room',
             name: '钟表密室',
             description: '一间充满古老钟表的密室，滴答声回荡在空气中...',
-            nextScene: null
+            nextScene: 'mirror_room'
         });
         
         this.game = null;

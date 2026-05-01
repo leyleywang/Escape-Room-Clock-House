@@ -229,15 +229,16 @@ export class Renderer {
             this.ctx.fillRect(x, y + i * height / 4, width, 10);
         }
         
-        const bookColors = ['#e94560', '#4ade80', '#60a5fa', '#fbbf24', '#a78bfa'];
+        this.ctx.fillStyle = '#5d4037';
         for (let shelf = 0; shelf < 4; shelf++) {
             const shelfY = y + shelf * height / 4 + 15;
-            const booksInShelf = 4 + Math.floor(Math.random() * 3);
-            for (let b = 0; b < booksInShelf; b++) {
-                const bookX = x + 20 + b * 35;
-                const bookHeight = 50 + Math.random() * 20;
-                this.ctx.fillStyle = bookColors[(shelf + b) % bookColors.length];
-                this.ctx.fillRect(bookX, shelfY + (70 - bookHeight) / 2, 30, bookHeight);
+            for (let b = 0; b < 5; b++) {
+                const bookX = x + 15 + b * 22;
+                const bookHeight = 55;
+                this.ctx.fillRect(bookX, shelfY + 5, 18, bookHeight);
+                this.ctx.fillStyle = '#795548';
+                this.ctx.fillRect(bookX, shelfY + 5, 3, bookHeight);
+                this.ctx.fillStyle = '#5d4037';
             }
         }
     }

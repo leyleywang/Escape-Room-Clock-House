@@ -126,15 +126,18 @@ export class ClockPuzzle extends Puzzle {
     renderClockNumbers(clockDisplay) {
         for (let i = 1; i <= 12; i++) {
             const angle = (i * 30 - 90) * Math.PI / 180;
-            const radius = 75;
+            const radius = 65;
             const num = document.createElement('div');
             num.style.position = 'absolute';
-            num.style.left = `${100 + Math.cos(angle) * radius}px`;
-            num.style.top = `${100 + Math.sin(angle) * radius}px`;
+            const centerX = 100;
+            const centerY = 100;
+            num.style.left = `${centerX + Math.cos(angle) * radius}px`;
+            num.style.top = `${centerY + Math.sin(angle) * radius}px`;
             num.style.transform = 'translate(-50%, -50%)';
             num.style.color = '#e0e0e0';
-            num.style.fontSize = '16px';
+            num.style.fontSize = '18px';
             num.style.fontWeight = 'bold';
+            num.style.textAlign = 'center';
             num.textContent = i.toString();
             clockDisplay.appendChild(num);
         }

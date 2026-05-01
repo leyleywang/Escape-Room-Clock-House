@@ -3,6 +3,7 @@ import { Renderer } from './Renderer.js';
 import { Timer } from '../systems/Timer.js';
 import { HintSystem } from '../systems/HintSystem.js';
 import { ClockRoomScene } from '../scenes/ClockRoomScene.js';
+import { MirrorRoomScene } from '../scenes/MirrorRoomScene.js';
 import { Constants } from '../utils/Constants.js';
 
 export class Game {
@@ -29,6 +30,10 @@ export class Game {
         const clockRoom = new ClockRoomScene();
         clockRoom.setGame(this);
         this.scenes['clock_room'] = clockRoom;
+        
+        const mirrorRoom = new MirrorRoomScene();
+        mirrorRoom.setGame(this);
+        this.scenes['mirror_room'] = mirrorRoom;
     }
 
     setupEventListeners() {
